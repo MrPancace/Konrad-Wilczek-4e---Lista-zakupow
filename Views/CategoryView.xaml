@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.CategoryView"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:views="clr-namespace:ShoppingList.Views"
+             xmlns:vm="clr-namespace:ShoppingList.Models.ViewModels"
+             x:DataType="models:Category">
+
+    <VerticalStackLayout Spacing="4"
+                         Margin="0,8,0,0">
+
+        <Grid ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="8"
+              Margin="5,0"
+              Padding="0,6">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AllProductsViewModel}}, Path=ToggleExpandedCommand}"
+                              CommandParameter="{Binding .}" />
+            </Grid.GestureRecognizers>
+
+            <Label Grid.Column="0"
+                   Text="{Binding ExpandIndicatorText}"
+                   VerticalOptions="Center" />
+
+            <Label Grid.Column="1"
+                   Text="{Binding Name}"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <VerticalStackLayout IsVisible="{Binding IsExpanded}"
+                             BindableLayout.ItemsSource="{Binding Products}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="models:Product">
+                    <views:ProductView />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+            <BindableLayout.EmptyView>
+                <Label Text="No products :("
+                       TextColor="Gray"
+                       Margin="10,0" />
+            </BindableLayout.EmptyView>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout IsVisible="{Binding IsExpanded}"
+                             BindableLayout.ItemsSource="{Binding BoughtProducts}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="models:Product" >
+                    <views:ProductView Opacity="0.8"/>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentView>

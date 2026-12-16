@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.ProductView"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:vm="clr-namespace:ShoppingList.Models.ViewModels"
+             x:DataType="models:Product">
+
+    <Border StrokeShape="RoundRectangle 8"
+        Padding="10"
+        Margin="5,2">
+        
+        <Border.Triggers>
+            <DataTrigger TargetType="Border"
+                     Binding="{Binding IsBought}"
+                     Value="True">
+                <Setter Property="Opacity" Value="0.6" />
+                <Setter Property="BackgroundColor" Value="Gray" />
+            </DataTrigger>
+        </Border.Triggers>
+
+        <Grid ColumnDefinitions="Auto, *, Auto, Auto"
+              ColumnSpacing="10"
+              VerticalOptions="Center">
+
+            <CheckBox Grid.Column="0"
+                      IsChecked="{Binding IsBought, Mode=OneWay}"
+                      Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AllProductsViewModel}}, Path=ToggleProductBoughtCommand}"
+                      CommandParameter="{Binding .}"
+                      VerticalOptions="Center" />
+
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center">
+                <Label Text="{Binding Name}"
+                       FontSize="16"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding OptionalLabelText}"
+                       FontSize="12"
+                       TextColor="Gray"
+                       IsVisible="{Binding IsOptional}" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="2"
+                                   Spacing="4"
+                                   VerticalOptions="Center">
+                <Label Text="{Binding Quantity}"
+                       FontSize="15" />
+                <Label Text="{Binding Unit}"
+                       FontSize="15" />
+            </HorizontalStackLayout>
+
+
+            <Button Grid.Column="3"
+                    FontSize="10"
+                    Text="{Binding DeleteButtonText}"
+                    BackgroundColor="Crimson"
+                    Padding="5"
+                    VerticalOptions="Center"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AllProductsViewModel}}, Path=DeleteCommand}"
+                    CommandParameter="{Binding .}" />
+        </Grid>
+    </Border>
+</ContentView>            
