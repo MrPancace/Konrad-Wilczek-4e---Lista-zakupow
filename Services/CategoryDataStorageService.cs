@@ -56,7 +56,7 @@ namespace ShoppingList.Services
                 .Select(e => new Category
                 {
                     Id = (string?)e.Attribute("Id") ?? Guid.NewGuid().ToString(),
-                    Name = (string?)e.Element("Name") ?? "Kategoria"
+                    Name = (string?)e.Element("Name") ?? "Category"
                 })
                 .ToList();
         }
