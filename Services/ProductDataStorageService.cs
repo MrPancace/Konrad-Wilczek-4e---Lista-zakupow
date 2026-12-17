@@ -34,7 +34,7 @@ namespace ShoppingList.Services
             {
                 Id = (string?)element.Attribute("Id") ?? Guid.NewGuid().ToString(),
                 Name = (string?)element.Element("Name") ?? "Product",
-                Unit = (string?)element.Element("Unit") ?? "szt.",
+                Unit = (string?)element.Element("Unit") ?? "pieces",
                 Quantity = (int?)element.Element("Quantity") ?? 1,
                 IsBought = (bool?)element.Element("IsBought") ?? false,
                 IsOptional = (bool?)element.Element("IsOptional") ?? false,
